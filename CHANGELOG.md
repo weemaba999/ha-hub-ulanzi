@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - **HA Smart Dialer: cover preset snapping.** New optional per-dialer
   "Cover presets" field taking a comma-separated list, e.g.
-  `0,33,66:Zonwering,100`. With it filled in, each rotation click jumps to the
+  `0,66:Half,75:Zonwering,100`. With it filled in, each rotation click jumps to the
   next preset in the turn direction instead of stepping by a fixed amount.
   Clamps at the outermost preset — no wrap-around, so an extra click at the
   bottom never sends a shutter all the way back up. When the position sits
@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   behaviour. Presets apply to covers only; lights, climate, media players and
   fans are unaffected.
 - Optional `:name` per preset. A named preset that the cover is sitting on
-  (within 5%) is shown under the live position — `66:Zonwering` renders as
+  (within 5%) is shown under the live position — `75:Zonwering` renders as
   ZONWERING. While travelling, the label shows the destination instead
   (`> Zonwering`), since the position readout is busy showing where the cover
   actually is.

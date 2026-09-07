@@ -6,7 +6,7 @@
 // ------------------------------
 // Covers are slow. Stepping a roller shutter in 10% increments means a dozen
 // service calls and a motor that never settles. So a Smart Dialer bound to a
-// cover can be given a preset list ("0,33,66:Zonwering,100"): each rotation
+// cover can be given a preset list ("0,66:Half,75:Zonwering,100"): each rotation
 // click then jumps to the next preset in the turn direction instead of
 // position ± step. Presets apply to covers only — lights, climate, media and
 // fans keep the step behaviour, since those react instantly and benefit from
@@ -96,7 +96,7 @@ class SmartDialerAction {
 
   // ─── Presets ──────────────────────────────────────────────────────
   // Config is a comma-separated list. Each item is a percentage, optionally
-  // followed by ":name" — "0:Dicht,33,66:Zonwering,100:Open". Invalid items are
+  // followed by ":name" — "0:Dicht,66:Half,75:Zonwering,100:Open". Invalid items are
   // dropped rather than failing the whole list, so a typo costs one preset
   // instead of the feature. Result is sorted ascending and de-duplicated.
   static parsePresets(raw) {

@@ -111,7 +111,7 @@ field with a comma-separated list and each rotation click jumps to the next
 preset instead:
 
 ```
-0,33,66:Zonwering,100
+0,66:Half,75:Zonwering,100
 ```
 
 - Clicks move one preset per detent in the turn direction, and **clamp** at
