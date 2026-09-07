@@ -5,6 +5,38 @@ All notable changes to HA Hub for UlanziDeck.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] - 2026-09-07
+
+### Added
+- **HA Smart Dialer: cover preset snapping.** New optional per-dialer
+  "Cover presets" field taking a comma-separated list, e.g.
+  `0,33,66:Zonwering,100`. With it filled in, each rotation click jumps to the
+  next preset in the turn direction instead of stepping by a fixed amount.
+  Clamps at the outermost preset — no wrap-around, so an extra click at the
+  bottom never sends a shutter all the way back up. When the position sits
+  between two presets, the click lands on the neighbour in that direction.
+  Leave the field empty and the dialer keeps its existing position ± step
+  behaviour. Presets apply to covers only; lights, climate, media players and
+  fans are unaffected.
+- Optional `:name` per preset. A named preset that the cover is sitting on
+  (within 5%) is shown under the live position — `66:Zonwering` renders as
+  ZONWERING. While travelling, the label shows the destination instead
+  (`> Zonwering`), since the position readout is busy showing where the cover
+  actually is.
+
+### Changed
+- **Smart Dialer dial press on covers** now stops a moving cover
+  (state `opening`/`closing`) and toggles open/closed otherwise. Previously it
+  always sent `stop_cover`, which did nothing on a stationary cover.
+- **Cover service calls are rate-limited** to roughly two per second, last
+  value wins, with the first click firing immediately. Spinning the dial used
+  to fire one `set_cover_position` per click at a motor that could not keep up.
+  Applies to covers with and without presets.
+- Smart Dialer tracks the position it last asked a cover for until the cover
+  arrives, stops short, or 45 seconds pass. Without this, a second click a few
+  seconds later departed from the stale live position — the shutter is slower
+  than the 1.5s optimistic window — and snapped backwards.
+
 ## [0.11.13] - 2026-05-04
 
 ### Fixed

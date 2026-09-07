@@ -48,11 +48,11 @@ pulse when something is active.
 | **HA Service Call** | Invoke any HA service with custom JSON data — `notify.*`, `cover.set_position`, anything. |
 | **HA Sensor** | Read-only display of any sensor with optional thresholds for warning colors. |
 | **HA Encoder** | Rotary dial bound to one entity (brightness, volume, temperature, numeric). |
-| **HA Smart Dialer** | Universal dial: long-press any HA Toggle / Smart Toggle on a light/climate/cover/media_player/fan, then rotate this dial to adjust the matching property. |
+| **HA Smart Dialer** | Universal dial: long-press any HA Toggle / Smart Toggle on a light/climate/cover/media_player/fan, then rotate this dial to adjust the matching property. Covers can snap to named presets instead of stepping. |
 
 ## Status
 
-**0.11.13 beta.** Tested on UlanziDeck D200X with Home Assistant Core 2026.x
+**0.12.0 beta.** Tested on UlanziDeck D200X with Home Assistant Core 2026.x
 on a single home setup. Eight action types, ~20 SDK quirks worked through,
 solid for daily use. Real-world testing on diverse setups is still in
 progress — please report issues with reproduction steps.
@@ -97,10 +97,33 @@ below the LCD keys on D200X). Then on any HA Toggle key with a
 1. **Long-press** the key for 700 ms
 2. The key turns cyan, pulses, shows the current value (e.g. `67%`)
 3. Rotate the Smart Dialer to adjust — light dims, climate cools, etc.
-4. Press the dial to toggle on/off
+4. Press the dial to toggle on/off — on a cover that's moving, the press
+   stops it instead
 5. **Tap** the source key to confirm, or wait 15 s for auto-exit
 
 One dial controls every dimmable / variable entity in your HA install.
+
+### Cover presets
+
+Stepping a roller shutter 10% at a time is a lot of clicks at a motor that
+takes 20 seconds to travel. Fill in the Smart Dialer's **Cover presets**
+field with a comma-separated list and each rotation click jumps to the next
+preset instead:
+
+```
+0,33,66:Zonwering,100
+```
+
+- Clicks move one preset per detent in the turn direction, and **clamp** at
+  the outermost preset — no wrap-around from closed straight back to open
+- A position between two presets snaps to the neighbour in the turn direction
+- `:name` is optional. A named preset the cover is sitting on (within 5%) is
+  shown under the position; while travelling, the label shows the destination
+  (`> Zonwering`) while the number keeps showing where the cover actually is
+- Cover service calls are rate-limited to ~2/s, last value wins, so spinning
+  the dial sends one command at the end rather than a dozen along the way
+- Leave the field empty for the original position ± step behaviour. Presets
+  are ignored for lights, climate, media players and fans
 
 ## Aggregate + Folder pattern
 
